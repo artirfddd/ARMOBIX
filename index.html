@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARMOBIX</title>
+<meta name="claude:search" content="کاتالوگ مشخصات گوشی موبایل به فارسی، انگلیسی و روسی: انتخاب برند و مدل، جستجو و دیدن مشخصات.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1efff;--card:#fff;--text:#1b1440;--hint:#6b6592;--line:#e4e0fa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100b2c;--card:#1d1647;--text:#f4f2ff;--hint:#aaa3d6;--line:#31286a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#100b2c;--card:#1d1647;--text:#f4f2ff;--hint:#aaa3d6;--line:#31286a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;padding:14px 14px calc(30px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+button,input{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #ff5fa2;outline-offset:2px}
+nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+#langs{display:flex;gap:4px;margin-inline-start:auto;background:var(--card);padding:4px;border-radius:30px}
+#langs button,#back{background:none;border-radius:30px;padding:5px 12px}
+#back{background:var(--card)}
+#langs .on{background:#6c3bff;color:#fff}
+header{border-radius:28px;padding:24px 20px;color:#fff;background:linear-gradient(135deg,#6c3bff,#d63fc0 60%,#ff7a59);margin-bottom:14px}
+h1{font:900 30px/1.5 Unbounded,Vazirmatn,sans-serif;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#q{width:100%;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 24px #3b1fa022;cursor:text}
+#list{display:grid;gap:10px}
+#list.brands{grid-template-columns:1fr 1fr}
+.item{display:flex;align-items:center;gap:12px;text-align:start;background:var(--card);padding:12px;border-radius:20px;min-width:0;transition:transform .12s}
+.item:active{transform:scale(.96)}
+.brands .item{flex-direction:column;align-items:flex-start;padding:16px}
+.av{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 20px Unbounded,sans-serif;background:linear-gradient(145deg,hsl(var(--h) 85% 62%),hsl(calc(var(--h) + 50) 80% 45%))}
+.phone .av{width:34px;height:58px;border-radius:9px;border:3px solid var(--text);font-size:12px}
+.item span:last-child{min-width:0}
+.item b{display:block;overflow-wrap:anywhere;unicode-bidi:plaintext}
+small{color:var(--hint)}
+.wide{grid-column:1/-1}
+.more{background:#6c3bff;color:#fff;padding:13px;border-radius:18px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:22px;padding:16px;color:#fff;background:hsl(var(--h) 65% 42%)}
+.tile strong{display:block;font-size:16px;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.tile span{font-size:12px}
+section{background:var(--card);border-radius:22px;padding:6px 16px}
+section div{padding:11px 0;border-bottom:1px solid var(--line)}
+section div:last-child{border:0}
+dd{unicode-bidi:plaintext;overflow-wrap:anywhere}
+dt{color:var(--hint);font-size:13px}
+.av{position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:inherit;padding:6px}
+</style>
+</head>
+<body>
+<nav><button id="back" hidden></button><div id="langs" dir="ltr"><button data-l="fa">فا</button><button data-l="en">EN</button><button data-l="ru">RU</button></div></nav>
+<header><h1 id="title"></h1><p id="sub"></p></header>
+<input id="q" type="search">
+<main id="list">…</main>
+<script>
+const tg=window.Telegram?.WebApp,$=id=>document.getElementById(id),inTg=tg&&tg.platform&&tg.platform!=='unknown';
+tg?.ready();tg?.expand();
+const L={
+fa:{app:'ARMOBIX',search:'جستجوی برند یا مدل (انگلیسی)',back:'بازگشت',models:'مدل',brands:'برند',none:'چیزی پیدا نشد.',more:'نمایش بیشتر',yes:'دارد',no:'ندارد',err:'فایل phones.json خوانده نشد.'},
+en:{app:'ARMOBIX',search:'Search brand or model',back:'Back',models:'models',brands:'brands',none:'Nothing found.',more:'Show more',yes:'Yes',no:'No',err:'Could not load phones.json.'},
+ru:{app:'ARMOBIX',search:'Поиск бренда или модели',back:'Назад',models:'моделей',brands:'брендов',none:'Ничего не найдено.',more:'Показать ещё',yes:'Есть',no:'Нет',err:'Не удалось загрузить phones.json.'}};
+const F=`screen_size|اندازه صفحه|Screen size|Диагональ
+screen_type|نوع صفحه|Display type|Тип экрана
+resolution|رزولوشن|Resolution|Разрешение
+chipset|تراشه|Chipset|Чипсет
+cpu_cores|پردازنده|CPU|Процессор
+gpu|گرافیک|GPU|Графика
+ram|رم|RAM|Оперативная память
+storage|حافظه|Storage|Накопитель
+storage_expandable|کارت حافظه|Card slot|Карта памяти
+rear_camera_specs|دوربین اصلی|Main camera|Основная камера
+front_camera|دوربین سلفی|Selfie camera|Фронтальная камера
+video|فیلم‌برداری|Video|Видео
+battery_capacity|باتری|Battery|Аккумулятор
+charging_wired|شارژ|Charging|Зарядка
+os|سیستم‌عامل|OS|Система
+network_5g|5G|5G|5G
+sim_type|سیم‌کارت|SIM|SIM-карта
+nfc|NFC|NFC|NFC
+weight|وزن|Weight|Вес
+dimensions|ابعاد|Dimensions|Размеры
+water_resistance|سایر ویژگی‌های بدنه|Body features|Особенности корпуса
+material|جنس بدنه|Build|Материалы
+fingerprint|حسگرها|Sensors|Датчики
+headphone_jack|جک هدفون|Headphone jack|Разъём 3,5 мм
+launch_date|تاریخ عرضه|Released|Дата выхода`.split('\n').map(x=>x.split('|'));
+let lang='fa',phones=[],brand=null,phone=null,limit=60,failed=false;
+try{lang=localStorage.getItem('lang')||({en:'en',ru:'ru'}[tg?.initDataUnsafe?.user?.language_code])||'fa'}catch{}
+if(!L[lang])lang='fa';
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const val=v=>v===true?L[lang].yes:v===false?L[lang].no:esc(v);
+const TOP=['Apple','Samsung','Xiaomi','Huawei','Honor','Oppo','Vivo','Realme','OnePlus','Google','Motorola','Nokia','Sony'];
+const rank=b=>{const i=TOP.indexOf(b);return i<0?TOP.length:i};
+function render(){
+  const t=L[lang],q=$('q').value.trim().toLowerCase(),list=$('list'),home=!brand&&!q&&!phone;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+  document.querySelectorAll('[data-l]').forEach(b=>b.className=b.dataset.l===lang?'on':'');
+  $('title').textContent=phone?phone.model:brand||t.app;
+  $('q').placeholder=t.search;$('q').hidden=!!phone;$('back').textContent=t.back;
+  const deep=!!(brand||phone);$('back').hidden=inTg||!deep;
+  if(inTg)deep?tg.BackButton.show():tg.BackButton.hide();
+  list.className=home?'brands':'';
+  const count={};phones.forEach(p=>count[p.brand]=(count[p.brand]||0)+1);
+  $('sub').textContent=phone?phone.brand:brand?`${count[brand]} ${t.models}`:phones.length?`${phones.length} ${t.models}، ${Object.keys(count).length} ${t.brands}`.replace('،',lang==='fa'?'،':','):'';
+  if(failed){list.textContent=t.err;return}
+  if(!phones.length)return;
+  if(phone){
+    const tiles=[['screen_size',260],['ram',325],['battery_capacity',165],['storage',215]].filter(([k])=>phone[k]).map(([k,h])=>`<div class="tile" style="--h:${h}"><span>${F.find(f=>f[0]===k)[{fa:1,en:2,ru:3}[lang]]}</span><strong>${esc(k==='screen_size'?phone[k].split(',')[0]:phone[k])}</strong></div>`).join('');
+    list.innerHTML=`<div class="tiles">${tiles}</div><section><dl>`+F.filter(([k])=>phone[k]!=null).map(f=>`<div><dt>${f[{fa:1,en:2,ru:3}[lang]]}</dt><dd>${val(phone[f[0]])}</dd></div>`).join('')+'</dl></section>';
+    return;
+  }
+  const items=home?Object.entries(count).sort((a,b)=>rank(a[0])-rank(b[0])||b[1]-a[1]):phones.map((p,i)=>[p,i]).filter(([p])=>(!brand||p.brand===brand)&&`${p.brand} ${p.model}`.toLowerCase().includes(q));
+  list.innerHTML=items.slice(0,limit).map(([a,b])=>home
+    ?`<button class="item" data-b="${esc(a)}"><span class="av" style="--h:${hue(a)}">${esc(a[0])}<img src="logos/${encodeURIComponent(a.toLowerCase())}.png" alt="" onerror="this.remove()"></span><span><b>${esc(a)}</b><small>${b} ${t.models}</small></span></button>`
+    :`<button class="item phone" data-i="${b}"><span class="av" style="--h:${hue(a.model)}"></span><span><b>${esc(a.model)}</b><small>${esc(a.brand)}</small></span></button>`).join('')
+    +(items.length>limit?`<button class="more wide">${t.more}</button>`:'')||`<p class="wide">${t.none}</p>`;
+}
+function back(){if(phone)phone=null;else{brand=null;$('q').value='';limit=60}render()}
+$('list').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  tg?.HapticFeedback?.selectionChanged();
+  if(b.classList.contains('more')){limit+=60;return render()}
+  if(b.dataset.b){brand=b.dataset.b;$('q').value='';limit=60}else phone=phones[b.dataset.i];
+  render();scrollTo(0,0);
+};
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lang=l;try{localStorage.setItem('lang',l)}catch{}render()};
+$('q').oninput=()=>{limit=60;render()};
+$('back').onclick=back;
+if(inTg)tg.BackButton.onClick(back);
+render();
+fetch('phones.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{phones=d;render()}).catch(()=>{failed=true;render()});
+</script>
+</body>
+</html>
