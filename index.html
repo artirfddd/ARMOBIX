@@ -173,6 +173,19 @@ body:has(#q:focus) .dock,body:has(#q:focus) .cb{display:none}
 @keyframes inT{from{opacity:0;transform:translateY(8px)}}
 #back:not([hidden]),.cb:not([hidden]){animation:inT .2s ease-out}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* fix: newest cards */
+.sc{width:208px;padding-inline-end:88px}
+.sc small,.sc em{display:block;position:relative;z-index:1}
+.sc b{position:relative;z-index:1;max-width:none;text-align:right;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere;margin:2px 0}
+[dir=ltr] .sc b{text-align:left}
+.sc .art{inset-inline-end:8px}
+.pi b{text-align:right}[dir=ltr] .pi b{text-align:left}
+.hero::before{content:"";position:absolute;inset:-60%;background:radial-gradient(circle at 30% 35%,#4de1ff66,transparent 22%),radial-gradient(circle at 70% 65%,#ffe36e55,transparent 20%);animation:drift 12s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
+@keyframes drift{from{transform:translate(-9%,-5%) rotate(0)}to{transform:translate(9%,6%) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.bc .av{width:100%;height:48px;background:var(--g)}
+.wm{max-width:100%;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;font:800 13px Unbounded,sans-serif}
+.bc .av.lo{background:#fff}.av.lo .wm{visibility:hidden}
 </style>
 </head>
 <body>
@@ -250,7 +263,7 @@ const art=(p,w)=>`<span class="art${iph(p)}" style="--w:${w}px;--h:${ph(p)}"></s
 const LOGO_CDN=true;
 const LG=b=>{const k=b.toLowerCase().replace(/[^a-z0-9]/g,'');return [`logos/${k}.png`,`logos/${k}.svg`,...(LOGO_CDN?[`https://cdn.simpleicons.org/${k}`]:[])]};
 function lf(i){const a=i.dataset.s.split('|'),n=+i.dataset.n+1;if(n<a.length){i.dataset.n=n;i.src=a[n]}else i.remove()}
-const logo=(b,c='')=>{const a=LG(b);return `<span class="av${c}" style="--h:${bh(b)}">${esc(b[0])}<img alt="" loading="lazy" decoding="async" data-n="0" data-s="${a.join('|')}" src="${a[0]}" onload="this.parentNode.classList.add('lo')" onerror="lf(this)"></span>`};
+const logo=(b,c='')=>{const a=LG(b);return `<span class="av${c}" style="--h:${bh(b)}">${c?esc(b[0]):`<span class="wm">${esc(b)}</span>`}<img alt="" loading="lazy" decoding="async" data-n="0" data-s="${a.join('|')}" src="${a[0]}" onload="this.parentNode.classList.add('lo')" onerror="lf(this)"></span>`};
 const mq=matchMedia('(prefers-color-scheme:dark)');
 function theme(){
   const d=pref==='auto'?(inTg?tg.colorScheme==='dark':mq.matches):pref==='dark';
@@ -258,7 +271,9 @@ function theme(){
   try{tg?.setHeaderColor?.(d?'#0b0919':'#f4f2ff');tg?.setBackgroundColor?.(d?'#0b0919':'#f4f2ff')}catch{}
   $('tb').innerHTML=I[{auto:'auto',light:'sun',dark:'moon'}[pref]];
 }
+const EXTRA=[{brand:'Apple',model:'iPhone 18 Pro Max',launch_date:'2026, September',screen_size:'6.9 inches',screen_type:'OLED, ProMotion 120Hz',resolution:'2868 x 1320 pixels, 460 ppi',chipset:'Apple A20 Pro',cpu_cores:'6-core',gpu:'7-core',storage:'256GB/512GB/1TB/2TB',rear_camera_specs:'48 MP Pro Fusion camera system',material:'Aluminum unibody, Ceramic Shield 2 front, Ceramic Shield back',sim_type:'eSIM only (per Apple tech specs; may vary by region)',os:'iOS 27',network_5g:true}];
 function prep(){
+  EXTRA.forEach(e=>{const i=phones.findIndex(p=>p.brand===e.brand&&p.model===e.model);i<0?phones.push({...e}):phones[i]={...e}});
   phones.forEach((p,i)=>{
     p._i=i;p._s=(p.brand+' '+p.model).toLowerCase();byK[fk(p)]=p;
     const m=/(\d{4})(?:,\s*(\w+)(?:\s+(\d+))?)?/.exec(p.launch_date||'');
@@ -289,9 +304,9 @@ function home(){
 function latest(){
   const t=L[lang],pool=phones.filter(p=>p._t>=Y0&&TOP.includes(p.brand)),top=TOP.filter(b=>pool.some(p=>p.brand===b));
   const ms=[...new Set(pool.map(p=>new Date(p._t).getUTCMonth()))].sort((a,b)=>b-a);
-  const sp=top.slice(0,8).map(b=>{const p=info[b].latest;return `<div class="sc" data-i="${p._i}" role="button" tabindex="0" style="--h:${ph(p)}"><small>${esc(p.brand)}</small><b>${esc(p.model)}</b><em>${dt(p._t)}</em>${art(p,80)}</div>`}).join('');
+  const sp=top.slice(0,8).map(b=>{const p=info[b].latest;return `<div class="sc" data-i="${p._i}" role="button" tabindex="0" style="--h:${ph(p)}"><small>${esc(p.brand)}</small><b>${esc(p.model)}</b><em>${dt(p._t)}</em>${art(p,60)}</div>`}).join('');
   return (S.lb==='All'&&S.mo<0?`<div class="h"><b>${t.spot}</b></div><div class="cr sn">${sp}</div>`:'')
-  +`<div class="h"><b>${t.tl}</b><small id="cnt"></small></div><div class="cr">${['All',...top].map(b=>chipb(S.lb===b,`data-lb="${esc(b)}"`,b==='All'?t.all:esc(b))).join('')}</div><div class="cr">${chipb(S.mo<0,'data-mo="-1"',t.allM)+ms.map(m=>chipb(S.mo===m,`data-mo="${m}"`,mn(m))).join('')}</div><div id="res" class="ls"></div>`;
+  +`<div class="h"><b>${t.tl}</b><small id="cnt"></small></div><div class="cr">${['All',...top].map(b=>chipb(S.lb===b,`data-lb="${esc(b)}"`,b==='All'?t.all:esc(b))).join('')}</div><div id="res" class="ls"></div>`;
 }
 function detail(p){
   const t=L[lang],ix={fa:0,en:1,ru:2}[lang],on=fav.has(fk(p)),inC=S.cmp.includes(p._i),H=ph(p);
