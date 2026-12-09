@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ARMOBIX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Unbounded:wght@800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Unbounded:wght@800&display=swap"></noscript>
 <meta name="theme-color" content="#7c3aed"><meta name="description" content="ARMOBIX — کاتالوگ مشخصات گوشی‌های موبایل">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%237c3aed'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="phones.json" as="fetch" crossorigin>
@@ -215,9 +215,7 @@ section .rw,section .rw:last-child{border:0;border-inline-start:4px solid hsl(va
 section .k{font-size:12px}section .v{font-weight:600}
 @media(prefers-reduced-motion:reduce){.grid>.bc,.ls>.pc,section,.tl{animation:none}}
 /* ===== v6: floating bar, nav, theme studio ===== */
-:root[data-bg=flat] body::before{display:none}
 :root[data-am="1"][data-theme=dark]{--bg:#000;--card:hsl(var(--th) 30% 8%)}
-:root[data-mo="0"] *,:root[data-mo="0"] ::before,:root[data-mo="0"] ::after{animation:none!important;transition:none!important}
 .top{top:calc(8px + env(safe-area-inset-top));margin:8px 0 8px;padding:6px 6px 6px 10px;gap:6px;border-radius:calc(22px*var(--r));background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--ln);box-shadow:0 8px 22px hsl(var(--th) 60% 30%/.16);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 [dir=rtl] .top{padding:6px 10px 6px 6px}
 .top.hide{transform:translateY(calc(-100% - 24px))}
@@ -247,12 +245,25 @@ body:has(#q:focus) .nav,body:has(#cq:focus) .nav{display:none}
 .tp.on{border-color:var(--ac)}
 .sheet .seg{width:100%}
 .sheet .seg button{flex:1;height:36px}
-.hue{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;border-radius:30px;outline:0;background:linear-gradient(90deg,hsl(0 90% 60%),hsl(60 90% 58%),hsl(120 80% 50%),hsl(180 85% 50%),hsl(240 90% 64%),hsl(300 90% 62%),hsl(360 90% 60%))}
-.hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:hsl(var(--th) 90% 55%);border:4px solid #fff;box-shadow:0 2px 8px #0006}
-.hue::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:hsl(var(--th) 90% 55%);border:4px solid #fff}
-.rs{width:100%;justify-content:center;margin-top:18px}
 @media(min-width:760px){#app{max-width:760px}.grid{grid-template-columns:repeat(3,1fr)}.ls{grid-template-columns:1fr 1fr}}
 @supports not (text-box:trim-both cap alphabetic){.vb,.bolt{padding-top:.1em}}
+/* ===== v7 fixes ===== */
+.sb input{-webkit-appearance:none;appearance:none;border-radius:0;-webkit-user-select:text;user-select:text}
+.dock{grid-template-columns:repeat(4,1fr);max-width:380px}
+.dock u{width:calc((100% - 10px)/4)}
+.dock button{flex-direction:column;gap:2px;height:46px;padding:0 2px;font-size:11px;line-height:1.2}
+.dock button svg{width:19px;height:19px}
+.dock button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool .c[data-fv] svg{color:#ff3d57}
+.fcn{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3d57;color:#fff;font:700 11px/18px Vazirmatn,sans-serif;text-align:center}
+.fcn:empty{display:none}
+.fe{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:48px 20px;color:var(--hint)}
+.fe svg{width:46px;height:46px;color:#ff3d57;opacity:.85}
+.fe b{color:var(--tx);font-size:15px;font-weight:700}
+.fe small{font-size:13px}
+.rt{display:flex;justify-content:center}
+.hero::before{display:none}
+.bolt{animation:none}
 </style>
 </head>
 <body>
@@ -261,17 +272,18 @@ body:has(#q:focus) .nav,body:has(#cq:focus) .nav{display:none}
 <main id="v"></main>
 </div>
 <div id="cb" class="cb cd" hidden></div>
-<div class="nav"><nav id="dock" class="dock"><u></u><button data-t="0"><span></span></button><button data-t="1"><span></span></button><button data-t="2"><span></span></button></nav><button id="thb" class="fab" aria-label="Theme"></button></div>
+<div class="nav"><nav id="dock" class="dock"><u></u><button data-t="0"><span></span></button><button data-t="1"><span></span></button><button data-t="2"><span></span></button><button data-t="3"><span></span></button></nav><button id="thb" class="fab" aria-label="Theme"></button></div>
 <div id="toast" class="toast"></div>
 <div id="ov" class="ov"><div id="sheet" class="sheet cd" role="dialog" aria-modal="true"></div></div>
 <script>
+const load=fetch('phones.json').then(r=>{if(!r.ok)throw 0;return r.json()});
 const tg=window.Telegram?.WebApp,$=id=>document.getElementById(id),inTg=!!(tg&&tg.platform&&tg.platform!=='unknown');
 try{tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.()}catch{}
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{}};
 const L={
-fa:{cat:'کاتالوگ',lat:'جدیدترین‌ها',search:'جستجوی برند یا مدل…',back:'بازگشت',models:'مدل',brands:'برند',none:'چیزی پیدا نشد.',yes:'دارد',no:'ندارد',err:'فایل phones.json خوانده نشد.',nw:'جدید',sNew:'جدیدترین',sBat:'باتری',sChg:'شارژ',sort:'مرتب‌سازی',fav:'علاقه‌مندی',noFav:'هنوز گوشی‌ای ذخیره نکرده‌ای.',all:'همه',allM:'همه ماه‌ها',share:'اشتراک',copied:'کپی شد',heroT:'اینجا می‌تونی گوشی‌ها رو با هم مقایسه کنی',heroS:'یه گوشی رو باز کن و دکمه‌ی «مقایسه» رو بزن، بعد گوشی دوم رو انتخاب کن.',spot:'تازه‌ترین از هر برند',tl:'گوشی‌های امسال',newY:'مدل تازه امسال',sw:'جابجایی',redo:'انتخاب دوباره',tie:'مساوی',lead:(a,n,m)=>`${a} در ${nf(n)} مورد از ${nf(m)} مورد جلوتره`,save:'ذخیره',saved:'ذخیره شد',cmp:'مقایسه',cmpIn:'در مقایسه',pick:'یک گوشی دیگر هم انتخاب کن',rec:'اخیراً دیده‌شده',more:'بیشتر از',fold:'تاشو',gd:'صفحه‌نمایش',gp:'عملکرد',gc:'دوربین',gb:'باتری و شارژ',gy:'بدنه',gn:'شبکه و اتصال'},
-en:{cat:'Catalog',lat:'Latest',search:'Search brand or model…',back:'Back',models:'models',brands:'brands',none:'Nothing found.',yes:'Yes',no:'No',err:'Could not load phones.json.',nw:'NEW',sNew:'Newest',sBat:'Battery',sChg:'Charging',sort:'Sort',fav:'Favorites',noFav:'No saved phones yet.',all:'All',allM:'All months',share:'Share',copied:'Copied',heroT:'Compare phones side by side right here',heroS:'Open a phone and tap “Compare”, then pick a second one.',spot:'Newest from every brand',tl:'This year’s phones',newY:'new this year',sw:'Swap',redo:'Pick again',tie:'Tie',lead:(a,n,m)=>`${a} leads in ${n} of ${m} specs`,save:'Save',saved:'Saved',cmp:'Compare',cmpIn:'Comparing',pick:'Pick one more phone',rec:'Recently viewed',more:'More from',fold:'Foldable',gd:'Display',gp:'Performance',gc:'Camera',gb:'Battery & charging',gy:'Body',gn:'Network & connectivity'},
-ru:{cat:'Каталог',lat:'Новинки',search:'Поиск бренда или модели…',back:'Назад',models:'моделей',brands:'брендов',none:'Ничего не найдено.',yes:'Есть',no:'Нет',err:'Не удалось загрузить phones.json.',nw:'NEW',sNew:'Новые',sBat:'Батарея',sChg:'Зарядка',sort:'Сортировка',fav:'Избранное',noFav:'Пока ничего не сохранено.',all:'Все',allM:'Все месяцы',share:'Поделиться',copied:'Скопировано',heroT:'Здесь можно сравнивать телефоны',heroS:'Откройте телефон, нажмите «Сравнить» и выберите второй.',spot:'Новинки каждого бренда',tl:'Телефоны этого года',newY:'новинок в этом году',sw:'Поменять',redo:'Выбрать заново',tie:'Равно',lead:(a,n,m)=>`${a} лидирует в ${n} из ${m} параметров`,save:'Сохранить',saved:'Сохранено',cmp:'Сравнить',cmpIn:'В сравнении',pick:'Выберите ещё один телефон',rec:'Недавно смотрели',more:'Ещё от',fold:'Складной',gd:'Экран',gp:'Производительность',gc:'Камера',gb:'Батарея и зарядка',gy:'Корпус',gn:'Сеть и связь'}};
+fa:{cat:'کاتالوگ',lat:'جدیدترین‌ها',search:'جستجوی برند یا مدل…',back:'بازگشت',models:'مدل',brands:'برند',none:'چیزی پیدا نشد.',rt:'تلاش دوباره',yes:'دارد',no:'ندارد',err:'فایل phones.json خوانده نشد.',nw:'جدید',sNew:'جدیدترین',sBat:'باتری',sChg:'شارژ',sort:'مرتب‌سازی',fav:'علاقه‌مندی',favT:'علاقه‌مندی‌ها',noFav:'هنوز گوشی‌ای ذخیره نکرده‌ای.',noFavS:'روی ♥ کنار هر گوشی بزن تا اینجا ذخیره بشه.',rmd:'از علاقه‌مندی‌ها حذف شد',all:'همه',allM:'همه ماه‌ها',heroT:'اینجا می‌تونی گوشی‌ها رو با هم مقایسه کنی',heroS:'یه گوشی رو باز کن و دکمه‌ی «مقایسه» رو بزن، بعد گوشی دوم رو انتخاب کن.',spot:'تازه‌ترین از هر برند',tl:'گوشی‌های امسال',newY:'مدل تازه امسال',sw:'جابجایی',redo:'انتخاب دوباره',tie:'مساوی',lead:(a,n,m)=>`${a} در ${nf(n)} مورد از ${nf(m)} مورد جلوتره`,save:'ذخیره',saved:'ذخیره شد',cmp:'مقایسه',cmpIn:'در مقایسه',pick:'یک گوشی دیگر هم انتخاب کن',rec:'اخیراً دیده‌شده',more:'بیشتر از',fold:'تاشو',gd:'صفحه‌نمایش',gp:'عملکرد',gc:'دوربین',gb:'باتری و شارژ',gy:'بدنه',gn:'شبکه و اتصال'},
+en:{cat:'Catalog',lat:'Latest',search:'Search brand or model…',back:'Back',models:'models',brands:'brands',none:'Nothing found.',rt:'Retry',yes:'Yes',no:'No',err:'Could not load phones.json.',nw:'NEW',sNew:'Newest',sBat:'Battery',sChg:'Charging',sort:'Sort',fav:'Favorites',favT:'Favorites',noFav:'No saved phones yet.',noFavS:'Tap ♥ on any phone to save it here.',rmd:'Removed from favorites',all:'All',allM:'All months',heroT:'Compare phones side by side right here',heroS:'Open a phone and tap “Compare”, then pick a second one.',spot:'Newest from every brand',tl:'This year’s phones',newY:'new this year',sw:'Swap',redo:'Pick again',tie:'Tie',lead:(a,n,m)=>`${a} leads in ${n} of ${m} specs`,save:'Save',saved:'Saved',cmp:'Compare',cmpIn:'Comparing',pick:'Pick one more phone',rec:'Recently viewed',more:'More from',fold:'Foldable',gd:'Display',gp:'Performance',gc:'Camera',gb:'Battery & charging',gy:'Body',gn:'Network & connectivity'},
+ru:{cat:'Каталог',lat:'Новинки',search:'Поиск бренда или модели…',back:'Назад',models:'моделей',brands:'брендов',none:'Ничего не найдено.',rt:'Повторить',yes:'Есть',no:'Нет',err:'Не удалось загрузить phones.json.',nw:'NEW',sNew:'Новые',sBat:'Батарея',sChg:'Зарядка',sort:'Сортировка',fav:'Избранное',favT:'Избранное',noFav:'Пока ничего не сохранено.',noFavS:'Нажмите ♥ у телефона, чтобы сохранить его здесь.',rmd:'Удалено из избранного',all:'Все',allM:'Все месяцы',heroT:'Здесь можно сравнивать телефоны',heroS:'Откройте телефон, нажмите «Сравнить» и выберите второй.',spot:'Новинки каждого бренда',tl:'Телефоны этого года',newY:'новинок в этом году',sw:'Поменять',redo:'Выбрать заново',tie:'Равно',lead:(a,n,m)=>`${a} лидирует в ${n} из ${m} параметров`,save:'Сохранить',saved:'Сохранено',cmp:'Сравнить',cmpIn:'В сравнении',pick:'Выберите ещё один телефон',rec:'Недавно смотрели',more:'Ещё от',fold:'Складной',gd:'Экран',gp:'Производительность',gc:'Камера',gb:'Батарея и зарядка',gy:'Корпус',gn:'Сеть и связь'}};
 const F=`screen_size|اندازه صفحه|Screen size|Диагональ
 screen_type|نوع صفحه|Display type|Тип экрана
 resolution|رزولوشن|Resolution|Разрешение
@@ -300,7 +312,7 @@ launch_date|تاریخ عرضه|Released|Дата выхода`.split('\n').map(
 const Fm=Object.fromEntries(F.map(f=>[f[0],f.slice(1)]));
 const GR=[['gd','screen_size screen_type resolution'],['gp','chipset cpu_cores gpu ram storage storage_expandable os'],['gc','rear_camera_specs front_camera video'],['gb','battery_capacity charging_wired'],['gy','dimensions weight material water_resistance fingerprint headphone_jack'],['gn','network_5g sim_type nfc launch_date']].map(([a,b])=>[a,b.split(' ')]);
 const sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const I={heart:sv('<path d="M12 20s-8-5-8.8-10.2A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 8.8 3.3C20 15 12 20 12 20z"/>'),search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),back:sv('<path d="M15 5l-7 7 7 7"/>'),grid:sv('<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'),spark:sv('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'),share:sv('<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>'),cmp:sv('<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>'),palette:sv('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),swap:sv('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>'),auto:sv('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'),sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),moon:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>')};
+const I={heart:sv('<path d="M12 20s-8-5-8.8-10.2A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 8.8 3.3C20 15 12 20 12 20z"/>'),search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),back:sv('<path d="M15 5l-7 7 7 7"/>'),grid:sv('<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'),spark:sv('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'),cmp:sv('<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>'),palette:sv('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),swap:sv('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>'),auto:sv('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'),sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),moon:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>')};
 const TOP=['Apple','Samsung','Xiaomi','Google','Huawei','Honor','Oppo','Vivo','Realme','OnePlus','Motorola','Nothing','Sony'];
 const BH={Apple:215,Samsung:228,Xiaomi:18,Google:150,Huawei:350,Honor:200,Oppo:140,Vivo:245,Realme:48,OnePlus:355,Motorola:195,Nothing:0,Sony:260};
 const MO='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
@@ -309,6 +321,9 @@ const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const bh=b=>BH[b]??hue(b),ph=p=>(bh(p.brand)+hue(p.model)%36)%360;
 const rank=b=>{const i=TOP.indexOf(b);return i<0?99:i};
 const fk=p=>p.brand+'|'+p.model;
+const norm=x=>String(x||'').toLowerCase().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u200e]/g,'').trim();
+const FA=Object.fromEntries(Object.entries({'سامسونگ':'samsung','سامسونج':'samsung','گلکسی':'galaxy','اپل':'apple','آیفون':'iphone','ایفون':'iphone','شیائومی':'xiaomi','شیامی':'xiaomi','ردمی':'redmi','پوکو':'poco','هواوی':'huawei','آنر':'honor','انر':'honor','اوپو':'oppo','ویوو':'vivo','ریلمی':'realme','وانپلاس':'oneplus','موتورولا':'motorola','ناتینگ':'nothing','سونی':'sony','گوگل':'google','پیکسل':'pixel','نوکیا':'nokia','الجی':'lg','ایسوس':'asus','لنوو':'lenovo','تکنو':'tecno','اینفینیکس':'infinix','ایتل':'itel','زدتیای':'zte','میزو':'meizu'}).map(([k,v])=>[norm(k),v]));
+const hit=(p,q)=>{const t=norm(q).split(/\s+/).filter(Boolean).map(w=>FA[w]||w);return t.every(w=>p._s.includes(w))};
 const nm=p=>/^(iphone|galaxy|pixel)/i.test(p.model)||p.model.toLowerCase().includes(p.brand.toLowerCase())?p.model:p.brand+' '+p.model;
 const cut=(s,n=2)=>String(s).split(' ').slice(0,n).join(' ');
 const chip=p=>p.chipset?p.chipset.split(' (')[0].replace(/^(Qualcomm|Mediatek|Samsung|Google|Apple|HiSilicon|Unisoc) /i,''):'';
@@ -317,9 +332,9 @@ const spec=p=>[chip(p),p.battery_capacity&&cut(p.battery_capacity),p.ram&&cut(p.
 const SORT={new:(a,b)=>b._t-a._t||a._i-b._i,bat:(a,b)=>b._b-a._b||b._t-a._t,chg:(a,b)=>watt(b)-watt(a)||b._t-a._t};
 const FT={nfc:p=>/^yes/i.test(p.nfc),fold:p=>/fold|flip/i.test(p.model)};
 let lang=ls('lang')||({en:'en',ru:'ru'}[tg?.initDataUnsafe?.user?.language_code])||'fa';if(!L[lang])lang='fa';
-let pref=ls('theme')||'auto',phones=[],failed=false,fav=new Set(),rv=[],info={},byK={},maxT=0,NEW=0,Y0=0,nY=0,tm,io,cur={a:[],n:0,m:''};
+let pref=ls('theme2')||'dark',phones=[],failed=false,fav=new Set(),rv=[],info={},byK={},maxT=0,NEW=0,Y0=0,nY=0,tm,io,cur={a:[],n:0,m:''};
 try{fav=new Set(JSON.parse(ls('fav')||'[]'));rv=JSON.parse(ls('rv')||'[]')}catch{}
-const S={tab:0,brand:null,phone:null,q:'',sort:'new',fav:false,lb:'All',mo:-1,cmp:[],cmpOpen:false,sy:0,cy:0};
+const S={tab:0,brand:null,phone:null,q:'',sort:'new',lb:'All',mo:-1,cmp:[],cmpOpen:false,sy:0,cy:0};
 const loc=()=>lang==='fa'?'fa-IR-u-ca-gregory':lang;
 const nf=n=>(+n).toLocaleString(loc());
 const dt=(t,long)=>t?new Date(t).toLocaleDateString(loc(),{month:long?'long':'short',year:'numeric',timeZone:'UTC'}):'';
@@ -435,14 +450,15 @@ const mq=matchMedia('(prefers-color-scheme:dark)');
 function theme(){
   const d=pref==='auto'?(inTg?tg.colorScheme==='dark':mq.matches):pref==='dark';
   document.documentElement.dataset.theme=d?'dark':'light';
-  $('tb').innerHTML=I[{auto:'auto',light:'sun',dark:'moon'}[pref]];
-  if(inTg)requestAnimationFrame(()=>{try{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('');tg.setHeaderColor('#'+c);tg.setBackgroundColor('#'+c)}catch{}});
+  $('tb').innerHTML=I[d?'moon':'sun'];
+  requestAnimationFrame(()=>{try{const c=getComputedStyle(document.body).backgroundColor;document.querySelector('meta[name=theme-color]').content=c;
+    if(inTg){const h='#'+c.match(/\d+/g).slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('');tg.setHeaderColor(h);tg.setBackgroundColor(h)}}catch{}});
 }
 const EXTRA=[{brand:'Apple',model:'iPhone 18 Pro Max',launch_date:'2026, September',screen_size:'6.9 inches',screen_type:'OLED, ProMotion 120Hz',resolution:'2868 x 1320 pixels, 460 ppi',chipset:'Apple A20 Pro',cpu_cores:'6-core',gpu:'7-core',storage:'256GB/512GB/1TB/2TB',rear_camera_specs:'48 MP Pro Fusion camera system',material:'Aluminum unibody, Ceramic Shield 2 front, Ceramic Shield back',sim_type:'eSIM only (per Apple tech specs; may vary by region)',os:'iOS 27',network_5g:true}];
 function prep(){
   EXTRA.forEach(e=>{const i=phones.findIndex(p=>p.brand===e.brand&&p.model===e.model);i<0?phones.push({...e}):phones[i]={...e}});
   phones.forEach((p,i)=>{
-    p._i=i;p._s=(p.brand+' '+p.model).toLowerCase();byK[fk(p)]=p;
+    p._i=i;p._s=norm(p.brand+' '+p.model);byK[fk(p)]=p;
     const m=/(\d{4})(?:,\s*(\w+)(?:\s+(\d+))?)?/.exec(p.launch_date||'');
     p._t=m?Date.UTC(+m[1],Math.max(0,MO.indexOf((m[2]||'').slice(0,3).toLowerCase())),+m[3]||1):0;
     p._b=parseInt(p.battery_capacity)||0;
@@ -458,7 +474,7 @@ const rc=p=>`<button class="rc cd" data-i="${p._i}">${art(p,22)}<span>${esc(p.mo
 const chipb=(on,a,t)=>`<button class="c${on?' on':''}" ${a}>${t}</button>`;
 function bar(){
   const t=L[lang];
-  return `<label class="sb cd">${I.search}<input id="q" type="search" value="${esc(S.q)}" placeholder="${t.search}" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button class="cl" data-clr aria-label="x">${I.x}</button></label><div class="tool"><button class="c${S.fav?' on':''}" data-fv>${I.heart}${t.fav}</button><div class="seg" id="srt">${[['new',t.sNew],['bat',t.sBat],['chg',t.sChg]].map(([k,x])=>`<button class="${S.sort===k?'on':''}" data-s="${k}">${x}</button>`).join('')}</div></div>`;
+  return `<label class="sb cd">${I.search}<input id="q" type="text" inputmode="search" value="${esc(S.q)}" placeholder="${t.search}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="cl" data-clr aria-label="x">${I.x}</button></label><div class="tool"><button class="c" data-fv>${I.heart}${t.favT}<b id="fcn" class="fcn">${fav.size?nf(fav.size):''}</b></button><div class="seg" id="srt">${[['new',t.sNew],['bat',t.sBat],['chg',t.sChg]].map(([k,x])=>`<button class="${S.sort===k?'on':''}" data-s="${k}">${x}</button>`).join('')}</div></div>`;
 }
 function home(){
   const t=L[lang];
@@ -475,6 +491,11 @@ function latest(){
   return (S.lb==='All'&&S.mo<0?`<div class="h"><b>${t.spot}</b></div><div class="cr sn">${sp}</div>`:'')
   +`<div class="h"><b>${t.tl}</b><small id="cnt"></small></div><div class="cr">${['All',...top].map(b=>chipb(S.lb===b,`data-lb="${esc(b)}"`,b==='All'?t.all:esc(b))).join('')}</div><div id="res" class="ls"></div>`;
 }
+function favs(){
+  const t=L[lang];
+  return `<div class="h"><b>${t.favT}</b><small id="cnt"></small></div><div id="res" class="ls"></div>`;
+}
+const favEmpty=t=>`<div class="fe">${I.heart}<b>${t.noFav}</b><small>${t.noFavS}</small></div>`;
 function detail(p){
   const t=L[lang],ix={fa:0,en:1,ru:2}[lang],on=fav.has(fk(p)),inC=S.cmp.includes(p._i),H=ph(p);
   const g=GR.map(([n,ks])=>{const r=ks.filter(k=>p[k]!=null&&p[k]!=='').map(k=>`<div class="rw"><div class="k">${Fm[k][ix]}</div><div class="v">${val(p[k])}</div></div>`).join('');return r?`<section class="cd"><h3>${t[n]}</h3>${r}</section>`:''}).join('');
@@ -482,7 +503,7 @@ function detail(p){
   const tl=[['📱',Fm.screen_size,parseFloat(p.screen_size)&&parseFloat(p.screen_size)+'"'],['🧠',Fm.chipset,chip(p)],['⚡',Fm.ram,[p.ram&&cut(p.ram),p.storage&&cut(p.storage)].filter(Boolean).join(' · ')],['🔋',Fm.battery_capacity,p.battery_capacity&&cut(p.battery_capacity)],['📸',Fm.rear_camera_specs,p.rear_camera_specs&&p.rear_camera_specs.split(',')[0]],['🔌',Fm.charging_wired,W&&W+'W']].filter(x=>x[2]).map((x,k)=>`<div class="tl" style="--h:${(H+k*22)%360}"><span>${x[1][ix]}</span><strong>${esc(x[2])}</strong></div>`).join('');
   const bd=[p.network_5g&&'5G',FT.nfc(p)&&'NFC',(p.water_resistance||'').match(/IP\d\d/)?.[0],/^yes/i.test(p.headphone_jack)&&'3.5mm',FT.fold(p)&&t.fold].filter(Boolean).map(x=>`<i>${x}</i>`).join('');
   const mo=phones.filter(x=>x.brand===p.brand&&x!==p).sort(SORT.new).slice(0,6);
-  return `<div class="dh cd" style="--h:${H}">${art(p,104)}<h2>${esc(nm(p))}</h2><small class="bn">${logo(p.brand,' sm')}${esc(p.brand)} · ${dt(p._t)}</small><div class="bd">${bd}</div><div class="ac"><button class="${on?'on':''}" data-f="${p._i}">${I.heart}${on?t.saved:t.save}</button><button class="${inC?'on':''}" data-cp="${p._i}">${I.cmp}${inC?t.cmpIn:t.cmp}</button><button data-sh>${I.share}${t.share}</button></div></div><div class="tiles">${tl}</div>${g}`+(mo.length?`<div class="h"><b>${t.more} ${esc(p.brand)}</b></div><div class="cr">${mo.map(rc).join('')}</div>`:'');
+  return `<div class="dh cd" style="--h:${H}">${art(p,104)}<h2>${esc(nm(p))}</h2><small class="bn">${logo(p.brand,' sm')}${esc(p.brand)} · ${dt(p._t)}</small><div class="bd">${bd}</div><div class="ac"><button class="${on?'on':''}" data-f="${p._i}">${I.heart}${on?t.saved:t.save}</button><button class="${inC?'on':''}" data-cp="${p._i}">${I.cmp}${inC?t.cmpIn:t.cmp}</button></div></div><div class="tiles">${tl}</div>${g}`+(mo.length?`<div class="h"><b>${t.more} ${esc(p.brand)}</b></div><div class="cr">${mo.map(rc).join('')}</div>`:'');
 }
 const CR=[
 ['screen_size',p=>parseFloat(p.screen_size)||null,p=>parseFloat(p.screen_size)+'"','gd',1],
@@ -502,12 +523,12 @@ const CR=[
 const CT={fa:{tab:'مقایسه',h:'نبرد گوشی‌ها',s:'دو تا گوشی انتخاب کن و روبه‌روشون کن',a:'گوشی اول',b:'گوشی دوم',q:'اسم گوشی (انگلیسی)',pop:'جدیدها'},en:{tab:'Compare',h:'Phone battle',s:'Pick two phones to face off',a:'First phone',b:'Second phone',q:'Phone name',pop:'Newest'},ru:{tab:'Сравнить',h:'Битва телефонов',s:'Выберите два телефона',a:'Первый',b:'Второй',q:'Название телефона',pop:'Новинки'}};
 function pickList(q){
   q=q.trim().toLowerCase();
-  return phones.filter(p=>!S.cmp.includes(p._i)&&(q?p._s.includes(q):TOP.includes(p.brand)&&p._t)).sort(SORT.new).slice(0,12).map(p=>`<button class="pk cd" data-pick="${p._i}">${art(p,24)}<span><b>${esc(p.model)}</b><small>${esc(p.brand)}</small></span><i>+</i></button>`).join('')||`<p class="em">—</p>`;
+  return phones.filter(p=>!S.cmp.includes(p._i)&&(q?hit(p,q):TOP.includes(p.brand)&&p._t)).sort(SORT.new).slice(0,12).map(p=>`<button class="pk cd" data-pick="${p._i}">${art(p,24)}<span><b>${esc(p.model)}</b><small>${esc(p.brand)}</small></span><i>+</i></button>`).join('')||`<p class="em">—</p>`;
 }
 function hub(){
   const c=CT[lang];
   const slot=n=>{const p=phones[S.cmp[n]];return p?`<button class="slot full" data-rm="${n}">${art(p,48)}<b>${esc(p.model)}</b><small>✕</small></button>`:`<div class="slot"><em>+</em><b>${n?c.b:c.a}</b></div>`};
-  return `<div class="arena"><h1>${c.h}</h1><p>${c.s}</p><div class="slots">${slot(0)}<span class="bolt">VS</span>${slot(1)}</div></div><label class="sb cd">${I.search}<input id="cq" type="search" placeholder="${c.q}" autocomplete="off"></label><div class="h"><b>${c.pop}</b></div><div class="ls" id="cres">${pickList('')}</div>`;
+  return `<div class="arena"><h1>${c.h}</h1><p>${c.s}</p><div class="slots">${slot(0)}<span class="bolt">VS</span>${slot(1)}</div></div><label class="sb cd">${I.search}<input id="cq" type="text" inputmode="search" placeholder="${c.q}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><div class="h"><b>${c.pop}</b></div><div class="ls" id="cres">${pickList('')}</div>`;
 }
 function compare(){
   const t=L[lang],ix={fa:0,en:1,ru:2}[lang],ps=S.cmp.map(i=>phones[i]),col=p=>`hsl(${ph(p)} 80% 58%)`,has=(p,k)=>p[k]!=null&&p[k]!=='';
@@ -525,7 +546,7 @@ function compare(){
 }
 function chunk(a,from,to){
   let h='';
-  a.slice(from,to).forEach(p=>{if(S.tab){const k=dt(p._t,1);if(k!==cur.m)h+=`<h4 class="mh">${cur.m=k}</h4>`}h+=card(p,!S.brand||S.tab)});
+  a.slice(from,to).forEach(p=>{if(S.tab===1){const k=dt(p._t,1);if(k!==cur.m)h+=`<h4 class="mh">${cur.m=k}</h4>`}h+=card(p,!S.brand||S.tab)});
   return h;
 }
 function more(){
@@ -539,17 +560,18 @@ function watch(){
 }
 function paint(){
   const r=$('res');if(!r)return;const t=L[lang];io?.disconnect();
-  const grid=!S.tab&&!S.brand&&!S.q&&!S.fav;
+  const grid=!S.tab&&!S.brand&&!S.q;
   if($('srt'))$('srt').hidden=grid;
   let a;
-  if(S.tab)a=phones.filter(p=>p._t>=Y0&&TOP.includes(p.brand)&&(S.lb==='All'||p.brand===S.lb)&&(S.mo<0||new Date(p._t).getUTCMonth()===S.mo)).sort(SORT.new);
+  if(S.tab===3)a=[...fav].reverse().map(k=>byK[k]).filter(Boolean);
+  else if(S.tab===1)a=phones.filter(p=>p._t>=Y0&&TOP.includes(p.brand)&&(S.lb==='All'||p.brand===S.lb)&&(S.mo<0||new Date(p._t).getUTCMonth()===S.mo)).sort(SORT.new);
   else if(grid){
     r.className='grid';
     r.innerHTML=GC[lang]||(GC[lang]=Object.keys(info).sort((x,y)=>rank(x)-rank(y)||info[y].n-info[x].n).map(b=>`<button class="bc cd" data-b="${esc(b)}" style="--h:${bh(b)}">${logo(b)}<span class="bi"><b>${esc(b)}</b><small>${nf(info[b].n)} ${t.models}</small><small class="lt">${esc(info[b].latest.model)}</small></span></button>`).join(''));
     return;
-  }else a=phones.filter(p=>(!S.brand||p.brand===S.brand)&&(!S.q||p._s.includes(S.q))&&(!S.fav||fav.has(fk(p)))).sort(SORT[S.sort]);
+  }else a=phones.filter(p=>(!S.brand||p.brand===S.brand)&&(!S.q||hit(p,S.q))).sort(SORT[S.sort]);
   r.className='ls';cur={a,n:30,m:''};
-  r.innerHTML=chunk(a,0,30)||`<p class="em">${S.fav?t.noFav:t.none}</p>`;
+  r.innerHTML=chunk(a,0,30)||(S.tab===3?favEmpty(t):`<p class="em">${t.none}</p>`);
   if($('cnt'))$('cnt').textContent=nf(a.length);
   watch();
 }
@@ -564,14 +586,14 @@ function render(y,dir){
   d.lang=lang;d.dir=lang==='fa'?'rtl':'ltr';
   $('lgb').textContent={fa:'فا',en:'EN',ru:'РУ'}[lang];
   $('back').hidden=!deep;$('back').setAttribute('aria-label',t.back);
-  {const tt=S.cmpOpen||S.tab===2?CT[lang].tab:S.phone?nm(S.phone):S.tab===1?t.lat:S.brand||'';$('ttl').innerHTML=tt?esc(tt):'<span class="logo">ARMOBIX<i></i></span>'}
+  {const tt=S.phone?nm(S.phone):S.cmpOpen||S.tab===2?CT[lang].tab:S.tab===1?t.lat:S.tab===3?t.favT:S.brand||'';$('ttl').innerHTML=tt?esc(tt):'<span class="logo">ARMOBIX<i></i></span>'}
   $('dock').style.setProperty('--i',S.tab);
-  document.querySelectorAll('.dock button').forEach((b,i)=>{b.classList.toggle('on',i===S.tab);b.lastChild.textContent=[t.cat,t.lat,CT[lang].tab][i]});
+  document.querySelectorAll('.dock button').forEach((b,i)=>{b.classList.toggle('on',i===S.tab);b.lastChild.textContent=[t.cat,t.lat,CT[lang].tab,t.fav][i]});
   try{if(inTg)deep?tg.BackButton.show():tg.BackButton.hide()}catch{}
   const v=$('v');
-  if(failed)v.innerHTML=`<p class="em">${t.err}</p>`;
+  if(failed)v.innerHTML=`<p class="em">${t.err}</p><div class="rt"><button class="c" data-retry>${t.rt}</button></div>`;
   else if(!phones.length)v.innerHTML='<div class="sk"></div>'.repeat(7);
-  else{v.innerHTML=S.cmpOpen?compare():S.phone?detail(S.phone):S.tab===2?(S.cmp.length===2?compare():hub()):S.tab?latest():home();paint()}
+  else{v.innerHTML=S.cmpOpen?compare():S.phone?detail(S.phone):S.tab===2?(S.cmp.length===2?compare():hub()):S.tab===3?favs():S.tab?latest():home();paint()}
   cbar();if(S.tab===2&&!S.phone)$('v').dataset.hub=1;else delete $('v').dataset.hub;
   anim(dir);$('top').classList.remove('hide');
   if(y!=null)scrollTo(0,y);
@@ -586,10 +608,19 @@ function back(){if(closeSheet())return;
 }
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 function fv(i){
-  const p=phones[i],k=fk(p);fav.has(k)?fav.delete(k):fav.add(k);ls('fav',JSON.stringify([...fav]));
+  const t=L[lang],p=phones[i],k=fk(p),was=fav.has(k);
+  was?fav.delete(k):fav.add(k);ls('fav',JSON.stringify([...fav]));
+  toast(was?t.rmd:t.saved);
   if(S.phone)return render(scrollY);
+  if(S.tab===3){
+    document.querySelector(`#res .pc[data-i="${i}"]`)?.remove();
+    cur.a=cur.a.filter(x=>x!==p);cur.n=Math.max(0,cur.n-1);
+    if(!document.querySelector('#res .pc'))return paint();
+    if($('cnt'))$('cnt').textContent=nf(cur.a.length);
+    return;
+  }
   document.querySelectorAll(`[data-f="${i}"]`).forEach(b=>b.classList.toggle('on',fav.has(k)));
-  if(S.fav&&!S.tab)paint();
+  const c=$('fcn');if(c)c.textContent=fav.size?nf(fav.size):'';
 }
 function cp(i){
   const j=S.cmp.indexOf(i);
@@ -600,29 +631,22 @@ function openP(i){
   S.sy=scrollY;S.phone=phones[i];const k=fk(S.phone);
   rv=[k,...rv.filter(x=>x!==k)].slice(0,8);ls('rv',JSON.stringify(rv));render(0,'f');
 }
-function share(p){
-  const u=location.href.split('#')[0],x=nm(p),tx=x+' — '+spec(p).join(' · ');
-  if(tg?.openTelegramLink)tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(tx)}`);
-  else if(navigator.share)navigator.share({title:x,text:tx,url:u}).catch(()=>{});
-  else navigator.clipboard?.writeText(tx+' '+u).then(()=>toast(L[lang].copied));
-}
 $('v').onclick=e=>{
-  const q=s=>e.target.closest(s);let x;
+  const root=e.currentTarget,q=s=>{const n=e.target.closest(s);return n&&root.contains(n)?n:null};let x;
   try{tg?.HapticFeedback?.selectionChanged()}catch{}
   if(x=q('[data-f]'))return fv(+x.dataset.f);
   if(x=q('[data-cp]'))return cp(+x.dataset.cp);
-  if(q('[data-sh]'))return share(S.phone);
   if(q('[data-swap]')){S.cmp.reverse();return render(scrollY)}
   if(q('[data-newc]')){S.cmp=[];S.cmpOpen=false;return render(0,'b')}
-  if(x=q('[data-pick]')){S.cmp.push(+x.dataset.pick);return render(0,'t')}
+  if(x=q('[data-pick]')){if(S.cmp.length<2)S.cmp.push(+x.dataset.pick);return render(0,'t')}
   if(x=q('[data-rm]')){S.cmp.splice(+x.dataset.rm,1);return render(scrollY)}
-  if(x=q('[data-i]'))return openP(+x.dataset.i);
+  if(q('[data-fv]')){S.tab=3;S.phone=null;S.cmpOpen=false;return render(0,'t')}
+  if(q('[data-retry]'))return location.reload();
+  if(q('[data-clr]')){S.q='';const i=$('q');if(i){i.value='';i.focus()}return paint()}
   if(x=q('[data-b]'))return go(()=>{S.brand=x.dataset.b;S.q=''});
   if(x=q('[data-lb]'))return upd(()=>S.lb=x.dataset.lb);
-  if(x=q('[data-mo]'))return upd(()=>S.mo=+x.dataset.mo);
   if(x=q('[data-s]'))return upd(()=>S.sort=x.dataset.s);
-  if(q('[data-fv]'))return upd(()=>S.fav=!S.fav);
-  if(q('[data-clr]')){S.q='';$('q').value='';$('q').focus();paint()}
+  if(x=q('[data-i]'))return openP(+x.dataset.i);
 };
 $('cb').onclick=e=>{
   if(e.target.closest('[data-cx]')){S.cmp=[];return render(scrollY)}
@@ -632,68 +656,48 @@ $('cb').onclick=e=>{
   }
 };
 $('v').oninput=e=>{if(e.target.id==='cq'){$('cres').innerHTML=pickList(e.target.value);return}if(e.target.id!=='q')return;S.q=e.target.value.trim().toLowerCase();clearTimeout(tm);tm=setTimeout(paint,120)};
-$('v').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-i]')){e.preventDefault();e.target.click()}};
-$('dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{tg?.HapticFeedback?.impactOccurred('light')}catch{}const n=+b.dataset.t;if(n===S.tab&&!S.phone&&!S.cmpOpen)return scrollTo({top:0,behavior:'smooth'});S.tab=n;S.phone=null;S.cmpOpen=false;render(0,'t')};
+$('v').onkeydown=e=>{const t=e.target;if(e.key==='Enter'&&t.matches('#q,#cq')){t.blur();return}if((e.key==='Enter'||e.key===' ')&&t.matches('[data-i]')){e.preventDefault();t.click()}};
+$('dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{tg?.HapticFeedback?.impactOccurred('light')}catch{}const n=+b.dataset.t;if(n===S.tab&&!S.phone&&!S.cmpOpen){if(n===0&&S.brand){S.brand=null;S.q='';return render(0,'b')}return scrollTo({top:0,behavior:'smooth'})}S.tab=n;S.phone=null;S.cmpOpen=false;render(0,'t')};
 
-$('tb').onclick=()=>{pref={auto:'light',light:'dark',dark:'auto'}[pref];ls('theme',pref);theme()};
+$('tb').onclick=()=>{pref=document.documentElement.dataset.theme==='dark'?'light':'dark';ls('theme2',pref);theme()};
 $('back').onclick=back;
 try{if(inTg){tg.BackButton.onClick(back);tg.onEvent('themeChanged',theme)}}catch{}
 mq.addEventListener?.('change',theme);
 $('back').innerHTML=I.back;
-document.querySelectorAll('.dock button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',[I.grid,I.spark,I.cmp][i]));
+document.querySelectorAll('.dock button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',[I.grid,I.spark,I.cmp,I.heart][i]));
 /* ===== Theme studio ===== */
 const GC={};
 const PRE=[['aurora',258,90,48,114,1,1,0],['ocean',200,88,30,62,.7,1,0],['sunset',10,92,28,52,1,1,0],['forest',150,68,32,64,.8,1,0],['rose',338,86,28,56,.8,1,0],['gold',42,90,18,-14,.5,1,0],['candy',300,95,60,130,1.5,1,0],['mono',250,10,0,0,0,.1,0],['midnight',265,85,40,90,1,1,1]].map(([id,h,s,a,b,sp,k,am])=>({id,h,s,a,b,sp,k,am}));
-const HM=[[0,0],[30,60],[48,114],[90,180]],RD=[.35,1,1.3],KK=[.1,.55,1];
-const DEF={id:'aurora',h:258,s:90,a:48,b:114,sp:1,k:1,am:0,hm:2,r:1,bg:'glow',mo:1};
+const DEF={id:'ocean',h:200,s:88,a:30,b:62,sp:.7,k:1,am:0};
 const TH={...DEF};
-try{Object.assign(TH,JSON.parse(ls('thm')||'{}'))}catch{}
+try{Object.assign(TH,JSON.parse(ls('thm2')||'{}'))}catch{}
 const TT={
-fa:{ttl:'شخصی‌سازی',md:'حالت',auto:'خودکار',light:'روشن',dark:'تیره',th:'تم‌ها',ac:'رنگ اصلی',hm:'هماهنگی رنگ',hm0:'ساده',hm1:'ملایم',hm2:'زنده',hm3:'وسیع',rd:'گوشه‌ها',rd0:'تیز',rd1:'معمولی',rd2:'گرد',kk:'شدت رنگ',kk0:'تک‌رنگ',kk1:'ملایم',kk2:'زنده',bg:'پس‌زمینه',bg0:'ساده',bg1:'درخشان',mo:'انیمیشن‌ها',mo0:'خاموش',mo1:'روشن',rs:'بازنشانی همه‌چیز',n:{aurora:'شفق',ocean:'اقیانوس',sunset:'غروب',forest:'جنگل',rose:'رز',gold:'طلایی',candy:'آبنبات',mono:'گرافیت',midnight:'نیمه‌شب'}},
-en:{ttl:'Personalize',md:'Mode',auto:'Auto',light:'Light',dark:'Dark',th:'Themes',ac:'Accent color',hm:'Color harmony',hm0:'Single',hm1:'Soft',hm2:'Vivid',hm3:'Wide',rd:'Corners',rd0:'Sharp',rd1:'Normal',rd2:'Round',kk:'Color intensity',kk0:'Mono',kk1:'Soft',kk2:'Vivid',bg:'Background',bg0:'Plain',bg1:'Glow',mo:'Animations',mo0:'Off',mo1:'On',rs:'Reset everything',n:{aurora:'Aurora',ocean:'Ocean',sunset:'Sunset',forest:'Forest',rose:'Rose',gold:'Gold',candy:'Candy',mono:'Graphite',midnight:'Midnight'}},
-ru:{ttl:'Персонализация',md:'Режим',auto:'Авто',light:'Светлая',dark:'Тёмная',th:'Темы',ac:'Основной цвет',hm:'Гармония цветов',hm0:'Один',hm1:'Мягкая',hm2:'Яркая',hm3:'Широкая',rd:'Углы',rd0:'Острые',rd1:'Обычные',rd2:'Круглые',kk:'Насыщенность',kk0:'Моно',kk1:'Мягкая',kk2:'Яркая',bg:'Фон',bg0:'Простой',bg1:'Свечение',mo:'Анимации',mo0:'Выкл',mo1:'Вкл',rs:'Сбросить всё',n:{aurora:'Аврора',ocean:'Океан',sunset:'Закат',forest:'Лес',rose:'Роза',gold:'Золото',candy:'Конфета',mono:'Графит',midnight:'Полночь'}}};
-const near=(v,a)=>a.reduce((b,c,i)=>Math.abs(c-v)<Math.abs(a[b]-v)?i:b,0);
+fa:{ttl:'شخصی‌سازی',md:'حالت',auto:'خودکار',light:'روشن',dark:'تیره',th:'تم‌ها',n:{aurora:'شفق',ocean:'اقیانوس',sunset:'غروب',forest:'جنگل',rose:'رز',gold:'طلایی',candy:'آبنبات',mono:'گرافیت',midnight:'نیمه‌شب'}},
+en:{ttl:'Personalize',md:'Mode',auto:'Auto',light:'Light',dark:'Dark',th:'Themes',n:{aurora:'Aurora',ocean:'Ocean',sunset:'Sunset',forest:'Forest',rose:'Rose',gold:'Gold',candy:'Candy',mono:'Graphite',midnight:'Midnight'}},
+ru:{ttl:'Персонализация',md:'Режим',auto:'Авто',light:'Светлая',dark:'Тёмная',th:'Темы',n:{aurora:'Аврора',ocean:'Океан',sunset:'Закат',forest:'Лес',rose:'Роза',gold:'Золото',candy:'Конфета',mono:'Графит',midnight:'Полночь'}}};
 function applyTheme(){
   const d=document.documentElement,s=d.style,T=TH;
   s.setProperty('--th',T.h);s.setProperty('--ths',T.s+'%');s.setProperty('--a',T.a);s.setProperty('--b',T.b);
-  s.setProperty('--sp',T.sp);s.setProperty('--k',T.k);s.setProperty('--r',T.r);
-  d.dataset.bg=T.bg;d.dataset.am=T.am?1:0;d.dataset.mo=T.mo?1:0;
+  s.setProperty('--sp',T.sp);s.setProperty('--k',T.k);d.dataset.am=T.am?1:0;
 }
 function sheetHTML(){
   const x=TT[lang],T=TH;
   const gr=p=>`linear-gradient(135deg,hsl(${p.h} ${p.s}% 62%),hsl(${p.h+p.a} ${p.s}% 58%),hsl(${p.h+p.b} ${p.s}% 62%))`;
-  const sg=(k,cur,arr)=>`<div class="seg">${arr.map((l,i)=>`<button class="${cur===i?'on':''}" data-${k}="${i}">${l}</button>`).join('')}</div>`;
   return `<div class="grab"></div><div class="sh-h"><b>${x.ttl}</b><button class="sx" data-x aria-label="x">${I.x}</button></div>
-<div class="sl2">${x.md}</div>${sg('md',['auto','light','dark'].indexOf(pref),[x.auto,x.light,x.dark])}
-<div class="sl2">${x.th}</div><div class="tg">${PRE.map(p=>`<button class="tp${T.id===p.id?' on':''}" data-th="${p.id}"><i style="background:${gr(p)}"></i>${x.n[p.id]}</button>`).join('')}</div>
-<div class="sl2">${x.ac}</div><input class="hue" id="hue" type="range" min="0" max="360" value="${T.h}" aria-label="${x.ac}">
-<div class="sl2">${x.hm}</div>${sg('hm',T.hm,[x.hm0,x.hm1,x.hm2,x.hm3])}
-<div class="sl2">${x.rd}</div>${sg('rd',near(T.r,RD),[x.rd0,x.rd1,x.rd2])}
-<div class="sl2">${x.kk}</div>${sg('kk',near(T.k,KK),[x.kk0,x.kk1,x.kk2])}
-<div class="sl2">${x.bg}</div>${sg('bgm',T.bg==='flat'?0:1,[x.bg0,x.bg1])}
-<div class="sl2">${x.mo}</div>${sg('mom',T.mo?1:0,[x.mo0,x.mo1])}
-<button class="c rs" data-rs>${x.rs}</button>`;
+<div class="sl2">${x.md}</div><div class="seg">${['auto','light','dark'].map((k,i)=>`<button class="${pref===k?'on':''}" data-md="${i}">${x[k]}</button>`).join('')}</div>
+<div class="sl2">${x.th}</div><div class="tg">${PRE.map(p=>`<button class="tp${T.id===p.id?' on':''}" data-th="${p.id}"><i style="background:${gr(p)}"></i>${x.n[p.id]}</button>`).join('')}</div>`;
 }
 function renderSheet(){const e=$('sheet'),y=e.scrollTop;e.innerHTML=sheetHTML();e.scrollTop=y}
 function openSheet(){renderSheet();$('ov').classList.add('on')}
 function closeSheet(){const o=$('ov');if(!o.classList.contains('on'))return false;o.classList.remove('on');return true}
-function setTh(fn){fn(TH);applyTheme();ls('thm',JSON.stringify(TH));theme();renderSheet()}
+function setTh(fn){fn(TH);applyTheme();ls('thm2',JSON.stringify(TH));theme();renderSheet()}
 $('ov').onclick=e=>{
-  const q=s=>e.target.closest(s);let x;
+  const q=s=>{const n=e.target.closest(s);return n&&$('ov').contains(n)?n:null};let x;
   try{tg?.HapticFeedback?.selectionChanged()}catch{}
   if(e.target.id==='ov'||q('[data-x]'))return closeSheet();
-  if(x=q('[data-th]')){const p=PRE.find(z=>z.id===x.dataset.th);return setTh(T=>{Object.assign(T,p,{hm:near(p.a,[0,30,48,90])});if(p.id==='midnight'){pref='dark';ls('theme',pref)}})}
-  if(x=q('[data-md]')){pref=['auto','light','dark'][+x.dataset.md];ls('theme',pref);return setTh(()=>{})}
-  if(x=q('[data-hm]')){const i=+x.dataset.hm;return setTh(T=>{T.hm=i;T.a=HM[i][0];T.b=HM[i][1];T.id='custom'})}
-  if(x=q('[data-rd]'))return setTh(T=>{T.r=RD[+x.dataset.rd]});
-  if(x=q('[data-kk]'))return setTh(T=>{T.k=KK[+x.dataset.kk]});
-  if(x=q('[data-bgm]'))return setTh(T=>{T.bg=+x.dataset.bgm?'glow':'flat'});
-  if(x=q('[data-mom]'))return setTh(T=>{T.mo=+x.dataset.mom});
-  if(q('[data-rs]'))return setTh(T=>{Object.assign(T,DEF);pref='auto';ls('theme',pref)});
+  if(x=q('[data-th]')){const p=PRE.find(z=>z.id===x.dataset.th);if(!p)return;return setTh(T=>{Object.assign(T,p);if(p.id==='midnight'){pref='dark';ls('theme2',pref)}})}
+  if(x=q('[data-md]')){pref=['auto','light','dark'][+x.dataset.md];ls('theme2',pref);return setTh(()=>{})}
 };
-let hq=0;
-$('ov').oninput=e=>{if(e.target.id!=='hue')return;TH.h=+e.target.value;TH.id='custom';if(TH.s<40){TH.s=90;TH.k=1}cancelAnimationFrame(hq);hq=requestAnimationFrame(applyTheme)};
-$('ov').onchange=e=>{if(e.target.id==='hue'){applyTheme();ls('thm',JSON.stringify(TH));renderSheet()}};
 $('thb').onclick=openSheet;
 $('lgb').onclick=()=>{lang={fa:'en',en:'ru',ru:'fa'}[lang];ls('lang',lang);render(scrollY)};
 $('srch').onclick=e=>{if(tg&&inTg){e.preventDefault();tg.openTelegramLink('https://t.me/ARMOBIXA')}};
@@ -702,7 +706,6 @@ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{c
 $('thb').innerHTML=I.palette;
 applyTheme();
 theme();render();
-const load=fetch('phones.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 load.then(d=>{phones=d;prep();render()}).catch(()=>{failed=true;render()});
 </script>
 </body>
