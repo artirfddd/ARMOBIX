@@ -264,6 +264,81 @@ body:has(#q:focus) .nav,body:has(#cq:focus) .nav{display:none}
 .rt{display:flex;justify-content:center}
 .hero::before{display:none}
 .bolt{animation:none}
+/* ===== VISION ===== */
+.ac .vz{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;font-weight:800;letter-spacing:.03em}
+.ac .vz svg{stroke:var(--ac)}
+@media(max-width:380px){.ac{gap:6px}.ac button{font-size:12px;gap:4px;padding:0 4px}.ac svg{width:16px;height:16px}}
+.vsn{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);visibility:hidden;transform:translateY(24px);opacity:0;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;padding:calc(10px + env(safe-area-inset-top)) var(--p) calc(28px + env(safe-area-inset-bottom))}
+.vsn.on{visibility:visible;transform:none;opacity:1;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1)}
+.vsn::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 40% at 50% 0,hsl(var(--th) 90% 62%/.22),transparent),radial-gradient(60% 40% at 100% 100%,hsl(calc(var(--th) + 90) 90% 62%/.16),transparent)}
+.vsn>*{max-width:560px;margin-inline:auto}
+.vhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.vhd b{display:block;font:800 15px Unbounded,Vazirmatn,sans-serif;direction:ltr;text-align:start}
+.vhd u{text-decoration:none;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vhd small{display:block;color:var(--hint);font-size:12.5px;unicode-bidi:plaintext;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
+.vbk{background:var(--card);border:1px solid var(--ln)}[dir=rtl] .vbk svg{transform:scaleX(-1)}
+.vc{background:var(--card);border:1px solid var(--ln);border-radius:calc(22px*var(--r));padding:14px;margin-bottom:12px}
+.vh{font-size:13px;color:var(--hint);font-weight:700;margin:18px 4px 8px;letter-spacing:.02em}
+.vhero{padding:10px 12px 14px}
+.vrd{position:relative;max-width:340px;margin:auto}
+.rd{display:block;width:100%;height:auto;overflow:visible}
+.rg{fill:none;stroke:var(--ln);stroke-width:1}
+.rp{fill:url(#vg);fill-opacity:.32;stroke:url(#vg);stroke-width:2.4;stroke-linejoin:round;transform-origin:150px 150px;transform-box:view-box;animation:vr .9s cubic-bezier(.2,.9,.3,1.1) both}
+.vd{fill:var(--ac);animation:vp .4s ease-out both}
+.rd text{fill:var(--tx);font:600 11.5px Vazirmatn,sans-serif}.rd text.na{fill:var(--hint);opacity:.6}
+@keyframes vr{from{transform:scale(0);opacity:0}}@keyframes vp{from{opacity:0;r:0}}
+.vcen{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.vcen b{font:800 30px/1.1 Unbounded,Vazirmatn,sans-serif;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vcen small{font-size:10.5px;color:var(--hint)}
+.vlg{display:grid;gap:7px;margin-top:6px}
+.vl{display:grid;grid-template-columns:86px 1fr 30px;align-items:center;gap:8px;font-size:13px}
+.vl>span{color:var(--hint)}.vl b{text-align:end;font-size:13px}
+.vl .vno{grid-column:2/4;text-align:start}
+.vno{color:var(--hint);font-size:12.5px;font-weight:400}
+.vtr{height:8px;border-radius:8px;background:var(--chip);overflow:hidden}
+.vtr i{display:block;height:100%;width:var(--w);border-radius:8px;background:var(--g);transform-origin:left;animation:vw .9s cubic-bezier(.2,.8,.2,1) both}
+[dir=rtl] .vtr i{transform-origin:right}
+@keyframes vw{from{transform:scaleX(0)}}
+.vkg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vk{padding:12px 14px;border-radius:calc(18px*var(--r));color:#fff;min-width:0;background:linear-gradient(145deg,hsl(var(--h) calc(70%*var(--k)) 50%),hsl(calc(var(--h) + 40) calc(70%*var(--k)) 32%));animation:vu .5s ease-out both;animation-delay:var(--dl)}
+.vk>span{display:block;font-size:12px;opacity:.88}
+.vk strong{display:block;font:800 22px/1.4 Unbounded,Vazirmatn,sans-serif;unicode-bidi:plaintext}
+.vk strong small{font:500 12px Vazirmatn,sans-serif;opacity:.9}
+.vk .vno{color:#fffc;font:400 12.5px Vazirmatn,sans-serif}
+@keyframes vu{from{opacity:0;transform:translateY(12px)}}
+.vhw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vpn{background:var(--card);border:1px solid var(--ln);border-radius:calc(18px*var(--r));padding:12px;min-width:0;text-align:center}
+.vpn.wd{grid-column:1/-1}
+.vpn h4{font:700 11px Unbounded,sans-serif;color:var(--ac);direction:ltr;margin-bottom:8px;letter-spacing:.06em}
+.vt{font-weight:700;font-size:14px;unicode-bidi:plaintext;overflow-wrap:anywhere;margin-top:8px}
+.vsb{font-size:12px;color:var(--hint);min-height:1.2em;unicode-bidi:plaintext}
+.vsq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:36px;align-content:center}
+.vsq i{width:14px;height:14px;border-radius:4px;background:hsl(calc(var(--th) + var(--c)*55) 85% 60%);animation:vu .4s ease-out both}
+.vrm{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:36px}
+.vrm i{width:8px;height:100%;border-radius:3px;background:var(--g);animation:vh .5s ease-out both;transform-origin:bottom}
+@keyframes vh{from{transform:scaleY(.1);opacity:0}}
+.vph{margin:0 auto;border:3px solid var(--tx);border-radius:12px;padding:3px;display:grid;opacity:.95}
+.vph b{border-radius:7px;background:var(--g);animation:vu .6s ease-out both}
+.vlz{display:flex;gap:6px;justify-content:center;align-items:center;min-height:42px;flex-wrap:wrap}
+.vlz i{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5,transparent 40%),#0b0b14;border:2px solid var(--ac);animation:vu .4s ease-out both}
+.vlz em{font:600 8px Vazirmatn,sans-serif;font-style:normal;color:#fff}
+.vbt{position:relative;width:140px;height:42px;margin:6px auto 0;border:3px solid var(--tx);border-radius:11px;padding:3px}
+.vbt::after{content:"";position:absolute;inset-inline-end:-9px;top:11px;width:5px;height:14px;border-radius:0 4px 4px 0;background:var(--tx)}
+.vbt div{height:100%;width:var(--f);border-radius:6px;background:var(--g);transform-origin:left;animation:vw 1s cubic-bezier(.2,.8,.2,1) both}
+[dir=rtl] .vbt div{transform-origin:right}
+.vgs{display:grid;gap:14px}
+.vgh{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}.vgh span{color:var(--hint)}.vgh b{unicode-bidi:plaintext}
+.vgf{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.vgf small{font-size:11px;color:var(--hint)}
+.vm summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.vm summary::after{content:"＋";color:var(--ac)}.vm[open] summary::after{content:"－"}
+.vm ul{margin:10px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--hint);display:grid;gap:6px}.vm li b{color:var(--tx)}
+.vm p{margin-top:10px;font-size:12px;color:var(--hint)}
+.vback{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:560px;height:48px;border-radius:calc(16px*var(--r));font-weight:700;background:var(--inv);color:var(--onv)}
+[dir=rtl] .vback svg{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.vsn,.vsn *{animation:none!important;transition:none!important}}
+
+.rd text{stroke:none;paint-order:normal}.rd circle{stroke:none}
+.vk strong small{display:inline}.vcen small{display:block}
 </style>
 </head>
 <body>
@@ -403,7 +478,7 @@ function detail(p){
   const tl=[['📱',Fm.screen_size,parseFloat(p.screen_size)&&parseFloat(p.screen_size)+'"'],['🧠',Fm.chipset,chip(p)],['⚡',Fm.ram,[p.ram&&cut(p.ram),p.storage&&cut(p.storage)].filter(Boolean).join(' · ')],['🔋',Fm.battery_capacity,p.battery_capacity&&cut(p.battery_capacity)],['📸',Fm.rear_camera_specs,p.rear_camera_specs&&p.rear_camera_specs.split(',')[0]],['🔌',Fm.charging_wired,W&&W+'W']].filter(x=>x[2]).map((x,k)=>`<div class="tl" style="--h:${(H+k*22)%360}"><span>${x[1][ix]}</span><strong>${esc(x[2])}</strong></div>`).join('');
   const bd=[p.network_5g&&'5G',FT.nfc(p)&&'NFC',(p.water_resistance||'').match(/IP\d\d/)?.[0],/^yes/i.test(p.headphone_jack)&&'3.5mm',FT.fold(p)&&t.fold].filter(Boolean).map(x=>`<i>${x}</i>`).join('');
   const mo=phones.filter(x=>x.brand===p.brand&&x!==p).sort(SORT.new).slice(0,6);
-  return `<div class="dh cd" style="--h:${H}">${art(p,104)}<h2>${esc(nm(p))}</h2><small class="bn">${logo(p.brand,' sm')}${esc(p.brand)} · ${dt(p._t)}</small><div class="bd">${bd}</div><div class="ac"><button class="${on?'on':''}" data-f="${p._i}">${I.heart}${on?t.saved:t.save}</button><button class="${inC?'on':''}" data-cp="${p._i}">${I.cmp}${inC?t.cmpIn:t.cmp}</button></div></div><div class="tiles">${tl}</div>${g}`+(mo.length?`<div class="h"><b>${t.more} ${esc(p.brand)}</b></div><div class="cr">${mo.map(rc).join('')}</div>`:'');
+  return `<div class="dh cd" style="--h:${H}">${art(p,104)}<h2>${esc(nm(p))}</h2><small class="bn">${logo(p.brand,' sm')}${esc(p.brand)} · ${dt(p._t)}</small><div class="bd">${bd}</div><div class="ac"><button class="${on?'on':''}" data-f="${p._i}">${I.heart}${on?t.saved:t.save}</button><button class="${inC?'on':''}" data-cp="${p._i}">${I.cmp}${inC?t.cmpIn:t.cmp}</button><button class="vz" data-vis="${p._i}" aria-label="ARMOBIX VISION">${vIc}VISION</button></div></div><div class="tiles">${tl}</div>${g}`+(mo.length?`<div class="h"><b>${t.more} ${esc(p.brand)}</b></div><div class="cr">${mo.map(rc).join('')}</div>`:'');
 }
 const CR=[
 ['screen_size',p=>parseFloat(p.screen_size)||null,p=>parseFloat(p.screen_size)+'"','gd',1],
@@ -500,7 +575,7 @@ function render(y,dir){
 }
 const go=(fn,d='f')=>{fn();render(0,d)};
 const upd=fn=>{fn();render(scrollY)};
-function back(){if(closeSheet())return;
+function back(){if(closeVis())return;if(closeSheet())return;
   if(S.cmpOpen){S.cmpOpen=false;render(S.cy,'b')}
   else if(S.phone){S.phone=null;render(S.sy,'b')}
   else if(S.tab){S.tab=0;render(0,'b')}
@@ -607,6 +682,131 @@ $('thb').innerHTML=I.palette;
 applyTheme();
 theme();render();
 load.then(d=>{phones=d;prep();render()}).catch(()=>{failed=true;render()});
+/* ===== ARMOBIX VISION ===== */
+const VT={
+fa:{btn:'VISION',sub:'آزمایشگاه سخت‌افزار',no:'اطلاعات موجود نیست',idx:'شاخص VISION',of:'از ۶ شاخص',ax:['عملکرد','دوربین','نمایشگر','باتری','کیفیت ساخت','ارتباطات'],key:'مشخصات کلیدی',hw:'نقشه‌ی سخت‌افزار',ch:'نمودارهای تخصصی',pc:'برتر از',pc2:'٪ گوشی‌های ثبت‌شده',cores:'هسته',node:'نانومتر',lens:'لنز',met:'روش محاسبه',back:'بازگشت به مشخصات',scale:'مقیاس',
+m:['ظرفیت باتری','سرعت شارژ','وضوح دوربین','نرخ نوسازی','قدرت پردازنده','تراکم پیکسلی'],
+meth:['میانگین: بیشینه‌ی کلاک (÷۴٫۶ گیگاهرتز)، تعداد هسته (÷۱۰)، فرایند ساخت (۳nm=کامل تا ۱۲nm=صفر) و رم (÷۱۶ گیگ).','میانگین: مگاپیکسل اصلی (√ نسبت به ۲۰۰)، تعداد لنزها (÷۴)، OIS، تله/پریسکوپ و حداکثر ویدیو (8K تا 720p).','میانگین: نرخ نوسازی (÷۱۴۴)، نوع پنل (OLED کامل، LCD ۰٫۵۵)، تراکم پیکسلی (÷۵۲۰) و روشنایی (÷۳۰۰۰ نیت).','میانگین: ظرفیت باتری (÷۷۰۰۰ میلی‌آمپرساعت) و شارژ سیمی (÷۱۲۰ وات).','میانگین: درجه‌ی IP، محافظ شیشه (Gorilla/Ceramic و…) و جنس قاب (تیتانیوم/فلز بالاتر از پلاستیک).','میانگین: 5G، NFC و eSIM (هرکدام موجود=۱، نبود=۰).'],
+note:'همه‌ی اعداد از مشخصات ثبت‌شده‌ی همین گوشی محاسبه می‌شوند؛ بنچمارک واقعی نیستند. شاخصی که داده‌اش نباشد حساب نمی‌شود.'},
+en:{btn:'VISION',sub:'Hardware lab',no:'No data available',idx:'VISION index',of:'of 6 axes',ax:['Performance','Camera','Display','Battery','Build','Connectivity'],key:'Key specs',hw:'Hardware map',ch:'Specialist charts',pc:'Above',pc2:'% of listed phones',cores:'cores',node:'nm',lens:'lenses',met:'How it is scored',back:'Back to specs',scale:'Scale',
+m:['Battery capacity','Charging speed','Camera resolution','Refresh rate','CPU clock','Pixel density'],
+meth:['Mean of: max clock (÷4.6 GHz), core count (÷10), process node (3nm=full to 12nm=zero) and RAM (÷16 GB).','Mean of: main MP (square-root vs 200), lens count (÷4), OIS, tele/periscope and max video (8K to 720p).','Mean of: refresh rate (÷144), panel type (OLED full, LCD 0.55), pixel density (÷520) and brightness (÷3000 nits).','Mean of: battery capacity (÷7000 mAh) and wired charging (÷120 W).','Mean of: IP rating, glass protection (Gorilla/Ceramic etc.) and frame material (titanium/metal above plastic).','Mean of: 5G, NFC and eSIM (present=1, absent=0).'],
+note:'Every number is derived from this phone’s listed specs. They are not real benchmarks. Axes without data are left out.'},
+ru:{btn:'VISION',sub:'Лаборатория железа',no:'Нет данных',idx:'Индекс VISION',of:'из 6 осей',ax:['Скорость','Камера','Экран','Батарея','Корпус','Связь'],key:'Ключевые параметры',hw:'Карта железа',ch:'Графики',pc:'Лучше, чем',pc2:'% телефонов в базе',cores:'ядер',node:'нм',lens:'объектива',met:'Как считается',back:'К характеристикам',scale:'Шкала',
+m:['Ёмкость батареи','Скорость зарядки','Разрешение камеры','Частота экрана','Частота CPU','Плотность пикселей'],
+meth:['Среднее: макс. частота (÷4,6 ГГц), число ядер (÷10), техпроцесс (3 нм = макс., 12 нм = 0) и ОЗУ (÷16 ГБ).','Среднее: основная камера (корень от 200 Мп), число объективов (÷4), OIS, телевик/перископ и макс. видео (8K–720p).','Среднее: частота (÷144), тип панели (OLED полный, LCD 0,55), плотность (÷520) и яркость (÷3000 нит).','Среднее: ёмкость (÷7000 мА·ч) и проводная зарядка (÷120 Вт).','Среднее: класс IP, защитное стекло (Gorilla/Ceramic и др.) и материал рамки (титан/металл выше пластика).','Среднее: 5G, NFC и eSIM (есть = 1, нет = 0).'],
+note:'Все числа считаются по заявленным характеристикам этого телефона и не являются бенчмарками. Оси без данных не учитываются.'}};
+const VM=[ // key,max,unit,get
+['bat',7000,'mAh',v=>v.bat],['wat',150,'W',v=>v.wat],['mp',200,'MP',v=>v.mp],['hz',165,'Hz',v=>v.hz],['ghz',4.6,'GHz',v=>v.ghz],['ppi',600,'ppi',v=>v.ppi]];
+const mean=a=>{a=a.filter(x=>x!=null);return a.length?100*a.reduce((s,x)=>s+x,0)/a.length:null};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function vis(p){
+  if(p._v)return p._v;
+  const m=(re,s)=>{const r=re.exec(s||'');return r?r[1]:null},n=x=>x==null?null:+x;
+  const v={};
+  const cpu=p.cpu_cores||'',cs=[...cpu.matchAll(/(\d+)\s*x\s*([\d.]+)\s*GHz/gi)].map(x=>({n:+x[1],g:+x[2]}));
+  v.clusters=cs;
+  v.ghz=cs.length?Math.max(...cs.map(c=>c.g)):n(m(/([\d.]+)\s*GHz/i,cpu));
+  const w={octa:8,hexa:6,quad:4,dual:2,deca:10,nona:9},wm=/(octa|hexa|quad|dual|deca|nona)/i.exec(cpu);
+  v.cores=cs.length?cs.reduce((s,c)=>s+c.n,0):n(m(/(\d+)-core/i,cpu))||(wm?w[wm[1].toLowerCase()]:null);
+  v.nm=n(m(/\((\d+)\s*nm\)/i,p.chipset));
+  v.ram=p._r||null;
+  const st=[...String(p.storage||'').matchAll(/(\d+)\s*(GB|TB)/gi)].map(x=>+x[1]*(x[2].toUpperCase()==='TB'?1024:1));
+  v.sto=st.length?Math.max(...st):null;
+  const hz=[...String(p.screen_type||'').matchAll(/(\d+)\s*Hz/gi)].map(x=>+x[1]).filter(x=>x<=240);
+  v.hz=hz.length?Math.max(...hz):null;
+  const nits=[...String(p.screen_type||'').matchAll(/(\d+)\s*nits/gi)].map(x=>+x[1]);
+  v.nits=nits.length?Math.max(...nits):null;
+  v.panel=/oled|ltpo/i.test(p.screen_type||'')?1:/ips|lcd|tft|pls/i.test(p.screen_type||'')?0.55:null;
+  v.ptxt=/oled|ltpo/i.test(p.screen_type||'')?'OLED':/ips|lcd|tft|pls/i.test(p.screen_type||'')?'LCD':null;
+  v.ppi=n(m(/~?(\d+)\s*ppi/i,p.resolution));
+  const rs=/(\d+)\s*x\s*(\d+)/.exec(p.resolution||'');v.rw=rs?+rs[1]:null;v.rh=rs?+rs[2]:null;
+  v.inch=parseFloat(p.screen_size)||null;
+  v.bat=p._b||null;
+  const cw=p.charging_wired||'',ww=[...cw.matchAll(/(\d+(?:\.\d+)?)\s*W\s*wired/gi)].map(x=>+x[1]);
+  v.wat=ww.length?Math.max(...ww):(/^\s*(\d+(?:\.\d+)?)\s*W/.exec(cw)?+RegExp.$1:null);
+  const wl=m(/(\d+(?:\.\d+)?)\s*W\s*wireless/i,cw);v.wl=n(wl);
+  const seg=String(p.rear_camera_specs||'').split(/\s\+\s/).map(s=>({mp:n(m(/(\d+(?:\.\d+)?)\s*MP/i,s)),s})).filter(x=>x.mp&&x.mp<=300);
+  v.lens=seg;v.mp=seg.length?seg[0].mp:null;
+  const cam=p.rear_camera_specs||'';v.ois=cam?/OIS/.test(cam):null;
+  v.tele=cam?(/periscope/i.test(cam)?1:/telephoto/i.test(cam)?0.6:0):null;
+  const vd=p.video||'';v.vid=vd?(/8K/i.test(vd)?1:/4K/i.test(vd)?0.75:/1440p/i.test(vd)?0.55:/1080p/i.test(vd)?0.35:/720p/i.test(vd)?0.15:null):null;
+  const wr=p.water_resistance||'',ip=/IP\s?(\d)(\d|X)/i.exec(wr);
+  v.ip=ip?ip[0].replace(/\s/g,'').toUpperCase():null;
+  v.ipS=ip?(+ip[2]>=8?1:+ip[2]===7?0.85:+ip[2]>=5||ip[2]==='X'&&+ip[1]>=5?0.55:0.35):null;
+  const mt=p.material||'';
+  v.glass=mt?(/gorilla|ceramic shield|armor|dragontrail|kunlun|victus|panda/i.test(mt)?1:/glass/i.test(mt)?0.6:/plastic/i.test(mt)?0.25:null):null;
+  v.frame=mt?(/titanium/i.test(mt)?1:/aluminum|aluminium|stainless|metal|magnesium/i.test(mt)?0.8:/plastic/i.test(mt)?0.3:null):null;
+  v.g5=p.network_5g===true?1:p.network_5g===false?0:null;
+  v.nfc=p.nfc?(/^yes/i.test(p.nfc)?1:0):null;
+  v.esim=p.sim_type?(/esim/i.test(p.sim_type)?1:0):null;
+  const nmS=v.nm==null?null:cl((12-v.nm)/9);
+  v.ax=[
+    mean([v.ghz==null?null:cl(v.ghz/4.6),v.cores==null?null:cl(v.cores/10),nmS,v.ram==null?null:cl(v.ram/16)]),
+    mean([v.mp==null?null:Math.sqrt(cl(v.mp/200)),seg.length?cl(seg.length/4):null,v.ois==null?null:+v.ois,v.tele,v.vid]),
+    mean([v.hz==null?null:cl(v.hz/144),v.panel,v.ppi==null?null:cl(v.ppi/520),v.nits==null?null:cl(v.nits/3000)]),
+    mean([v.bat==null?null:cl(v.bat/7000),v.wat==null?null:cl(v.wat/120)]),
+    mean([v.ipS,v.glass,v.frame]),
+    mean([v.g5,v.nfc,v.esim])];
+  const a=v.ax.filter(x=>x!=null);v.idx=a.length?a.reduce((s,x)=>s+x,0)/a.length:null;v.na=a.length;
+  return p._v=v;
+}
+const VP={};
+function pctl(k,val){
+  if(val==null)return null;
+  if(!VP[k]){const g=VM.find(x=>x[0]===k)[3];VP[k]=phones.map(q=>g(vis(q))).filter(x=>x!=null).sort((a,b)=>a-b)}
+  const A=VP[k];let lo=0,hi=A.length;while(lo<hi){const mid=(lo+hi)>>1;A[mid]<val?lo=mid+1:hi=mid}
+  return Math.round(100*lo/A.length);
+}
+let visOpen=null;
+const vIc=sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v2M12 20.5v2M1.5 12h0"/>');
+function radar(v,t){
+  const R=100,C=150,pt=(i,r)=>{const a=(-90+i*60)*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
+  const ring=k=>[0,1,2,3,4,5].map(i=>pt(i,R*k).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const poly=[0,1,2,3,4,5].map(i=>pt(i,R*(v.ax[i]==null?0:v.ax[i]/100)).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const lab=[0,1,2,3,4,5].map(i=>{const[x,y]=pt(i,R+22),a=i===0||i===3?'middle':i<3?'start':'end';return`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${a}" class="${v.ax[i]==null?'na':''}">${t.ax[i]}</text>`}).join('');
+  const dots=[0,1,2,3,4,5].filter(i=>v.ax[i]!=null).map(i=>{const[x,y]=pt(i,R*v.ax[i]/100);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="vd" style="animation-delay:${.5+i*.06}s"/>`}).join('');
+  return`<svg viewBox="0 0 300 300" class="rd" role="img" aria-label="radar"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(var(--th) 90% 62%)"/><stop offset="1" stop-color="hsl(calc(var(--th) + 90) 90% 62%)"/></linearGradient></defs>${[.25,.5,.75,1].map(k=>`<polygon points="${ring(k)}" class="rg"/>`).join('')}${[0,1,2,3,4,5].map(i=>{const[x,y]=pt(i,R);return`<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rg"/>`}).join('')}<polygon points="${poly}" class="rp"/>${dots}${lab}</svg>`;
+}
+const num=(x,d=0)=>nf(+x.toFixed(d));
+function cnt(x,d=0,suf=''){return`<span data-cnt="${x}" data-d="${d}">${num(x,d)}</span>${suf?`<small> ${suf}</small>`:''}`}
+function visHTML(p){
+  const t=VT[lang],v=vis(p),NO=`<span class="vno">${t.no}</span>`,H=ph(p);
+  const keys=[['bat','mAh',v.bat,0],['wat','W',v.wat,0],['mp','MP',v.mp,0],['hz','Hz',v.hz,0],['ghz','GHz',v.ghz,2],['ppi','ppi',v.ppi,0]];
+  const kc=keys.map(([k,u,x,d],i)=>`<div class="vk" style="--h:${(H+i*40)%360};--dl:${i*.06}s"><span>${t.m[i]}</span><strong>${x==null?NO:cnt(x,d,u)}</strong></div>`).join('');
+  const cl_=v.clusters.length?v.clusters:(v.cores?[{n:v.cores,g:v.ghz}]:[]);
+  const sq=cl_.map((c,ci)=>Array.from({length:Math.min(c.n,12)},(_,k)=>`<i style="--c:${ci};animation-delay:${(ci*4+k)*.03}s"></i>`).join('')).join('');
+  const cpuP=`<div class="vpn"><h4>CPU</h4><div class="vsq">${sq||''}</div><div class="vt">${p.chipset?esc(chip(p)):NO}</div><div class="vsb">${[v.cores&&nf(v.cores)+' '+t.cores,v.ghz&&num(v.ghz,2)+' GHz',v.nm&&nf(v.nm)+' '+t.node].filter(Boolean).join(' · ')}</div></div>`;
+  const rb=v.ram?Array.from({length:Math.min(Math.ceil(v.ram/2),12)},(_,k)=>`<i style="animation-delay:${k*.04}s"></i>`).join(''):'';
+  const memP=`<div class="vpn"><h4>RAM · ROM</h4><div class="vrm">${rb}</div><div class="vt">${v.ram?nf(v.ram)+' GB RAM':NO}</div><div class="vsb">${v.sto?(v.sto>=1024?nf(v.sto/1024)+' TB':nf(v.sto)+' GB')+' max':''}</div></div>`;
+  const ar=v.rw&&v.rh?Math.min(v.rw,v.rh)/Math.max(v.rw,v.rh):0.46,ph_=64,pw=Math.round(ph_*ar);
+  const dispP=`<div class="vpn"><h4>Display</h4><div class="vph" style="width:${pw+14}px;height:${ph_+14}px"><b></b></div><div class="vt">${v.inch?num(v.inch,2)+'″':NO}</div><div class="vsb">${[v.rw&&v.rh&&nf(v.rw)+'×'+nf(v.rh),v.ptxt,v.hz&&nf(v.hz)+' Hz'].filter(Boolean).join(' · ')}</div></div>`;
+  const lz=v.lens.slice(0,5).map((l,k)=>{const sz=14+Math.round(24*Math.sqrt(cl(l.mp/200)));return`<i style="width:${sz}px;height:${sz}px;animation-delay:${k*.08}s"><em>${nf(l.mp)}</em></i>`}).join('');
+  const camP=`<div class="vpn"><h4>Camera</h4><div class="vlz">${lz}</div><div class="vt">${v.mp?nf(v.mp)+' MP':NO}</div><div class="vsb">${[v.lens.length&&nf(v.lens.length)+' '+t.lens,v.ois&&'OIS'].filter(Boolean).join(' · ')}</div></div>`;
+  const bf=v.bat?Math.round(cl(v.bat/7000)*100):0;
+  const batP=`<div class="vpn wd"><h4>Battery</h4><div class="vbt"><div style="--f:${bf}%"></div></div><div class="vt">${v.bat?nf(v.bat)+' mAh':NO}</div><div class="vsb">${[v.wat&&nf(v.wat)+' W',v.wl&&nf(v.wl)+' W wireless'].filter(Boolean).join(' · ')}</div></div>`;
+  const gz=VM.map(([k,max,u,g],i)=>{const x=g(v),pc=pctl(k,x),f=x==null?0:cl(x/max)*100;return`<div class="vg2"><div class="vgh"><span>${t.m[i]}</span><b>${x==null?NO:num(x,k==='ghz'?2:0)+' '+u}</b></div><div class="vtr"><i style="--w:${f}%;animation-delay:${i*.07}s"></i></div><div class="vgf"><small>${t.scale}: 0–${nf(max)} ${u}</small>${pc==null?'':`<small>${t.pc} ${nf(pc)}${t.pc2}</small>`}</div></div>`}).join('');
+  const lg=t.ax.map((a,i)=>`<div class="vl"><span>${a}</span>${v.ax[i]==null?NO:`<div class="vtr s"><i style="--w:${v.ax[i]}%"></i></div><b>${nf(Math.round(v.ax[i]))}</b>`}</div>`).join('');
+  const mt=t.meth.map((x,i)=>`<li><b>${t.ax[i]}:</b> ${x}</li>`).join('');
+  return`<div class="vhd"><button class="ib vbk" data-vx aria-label="${t.back}">${I.back}</button><div><b>ARMOBIX <u>VISION</u></b><small>${esc(p.brand)} ${esc(p.model)}</small></div></div>
+<div class="vc vhero"><div class="vrd">${radar(v,t)}<div class="vcen"><small>${t.idx}</small><b>${v.idx==null?'—':cnt(v.idx,0)}</b><small>${nf(v.na)} ${t.of}</small></div></div><div class="vlg">${lg}</div></div>
+<h3 class="vh">${t.key}</h3><div class="vkg">${kc}</div>
+<h3 class="vh">${t.hw}</h3><div class="vhw">${cpuP}${memP}${dispP}${camP}${batP}</div>
+<h3 class="vh">${t.ch}</h3><div class="vc vgs">${gz}</div>
+<details class="vc vm"><summary>${t.met}</summary><ul>${mt}</ul><p>${t.note}</p></details>
+<button class="vback" data-vx>${I.back}${t.back}</button>`;
+}
+function openVis(i){
+  const p=phones[i];if(!p)return;visOpen=i;
+  let e=$('vis');if(!e){e=document.createElement('div');e.id='vis';e.className='vsn';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');document.body.appendChild(e);e.onclick=ev=>{if(ev.target.closest('[data-vx]'))closeVis()}}
+  e.innerHTML=visHTML(p);e.scrollTop=0;e.classList.add('on');document.body.style.overflow='hidden';
+  try{tg?.HapticFeedback?.impactOccurred('light')}catch{}
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  e.querySelectorAll('[data-cnt]').forEach(s=>{const to=+s.dataset.cnt,d=+s.dataset.d;if(rm){return}let t0=null;const st=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/900),ease=1-Math.pow(1-k,3);s.textContent=num(to*ease,d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+}
+function closeVis(){const e=$('vis');if(visOpen==null||!e)return false;e.classList.remove('on');visOpen=null;document.body.style.overflow='';return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vis]');if(b)openVis(+b.dataset.vis)});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeVis()});
 </script>
 </body>
 </html>
